@@ -19,7 +19,7 @@ export function StickySteps({ heading, items }: { heading: ReactNode; items: Ste
   }, []);
 
   return (
-    <div className="ss">
+    <div className="ss c-ink">
       <div className="ss-side">
         {heading}
         <ol className="ss-list">
@@ -32,7 +32,7 @@ export function StickySteps({ heading, items }: { heading: ReactNode; items: Ste
       </div>
       <div className="ss-main">
         {items.map((s, i) => (
-          <article key={s.title} id={`step-${i + 1}`} className="ss-step" data-i={i} ref={(el) => { refs.current[i] = el; }}>
+          <article key={s.title} id={`step-${i + 1}`} className="ss-step" data-i={i} data-active={i <= active} ref={(el) => { refs.current[i] = el; }}>
             <div className="frame">
               <div className="stage">{s.ui}</div>
             </div>

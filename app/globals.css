@@ -1,4 +1,4 @@
-/* Light theme: warm paper neutrals, near-black ink, and the jade, lapis, amethyst and lime accents. */
+/* Light theme: warm paper neutrals and near-black ink. The lime only lives in the logo mark. */
 :root {
   --bg: #fafaf7;
   --surface: #ffffff;
@@ -9,12 +9,7 @@
   --line: rgba(17, 17, 19, 0.08);
   --line-2: rgba(17, 17, 19, 0.14);
 
-  --jade: #0a8a68;
-  --lapis: #2c55e6;
-  --amethyst: #6a3fd8;
-  --sand: #8a6d2c;
   --lime: #8cc21c;
-  --lime-ink: #4f7208;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wrap: 1180px;
@@ -107,10 +102,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 15px; }
 .row span { color: var(--muted); flex: none; }
 .row b { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
-.t-jade { color: var(--jade); }
-.t-sand { color: var(--sand); }
-.t-lime { color: var(--lime-ink); }
-.t-amethyst { color: var(--amethyst); }
 .card-q { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; padding: 10px 8px 12px; text-align: center; }
 .card-yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pill-btn { display: grid; place-items: center; height: 42px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 500; font-size: 15px; background: var(--surface); }
@@ -169,6 +160,35 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Footer */
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer .brand { color: var(--ink); font-size: 16px; }
+
+/* Step accents are plain ink */
+.c-ink { --c: var(--ink); --c-dot: var(--ink); }
+
+/* Step motion */
+.ss-list li[data-on="true"] .ss-n { background: var(--c-dot); border-color: var(--c-dot); color: #fff; }
+.ss-step[data-active="true"] .row, .ss-step[data-active="true"] .row-in { animation: row-in 0.55s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes row-in { from { opacity: 0; transform: translateY(10px); } }
+.flip { display: inline-grid; justify-items: end; }
+.flip > span { grid-area: 1 / 1; transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+.flip-to { opacity: 0; transform: translateY(6px); }
+.ss-step[data-active="true"] .flip-from { opacity: 0; transform: translateY(-6px); transition-delay: 0.75s; }
+.ss-step[data-active="true"] .flip-to { opacity: 1; transform: none; transition-delay: 0.75s; }
+.row .flip > span { color: inherit; flex: initial; }
+.card-note { font-size: 14px; color: var(--muted); text-align: center; padding: 6px 0 2px; }
+.card-note .flip { justify-items: center; }
+.ss-step[data-active="true"] .press { animation: press 0.5s var(--ease) 0.45s both; }
+@keyframes press { 40% { transform: scale(0.94); } 100% { transform: none; background: var(--c-dot); border-color: var(--c-dot); color: #fff; } }
+@media (max-width: 860px) { .ss-copy .ss-n { background: var(--c-dot); border-color: var(--c-dot); color: #fff; } }
+
+/* Trust tab icons */
+.tf-ico { display: inline-grid; place-items: center; color: inherit; }
+.tf-ico svg { width: 16px; height: 16px; }
+
+/* Bands */
+.band { margin-top: clamp(112px, 13vw, 176px); padding: clamp(88px, 11vw, 144px) 0; }
+.band-panel { background: var(--panel); }
+.cta-sub { color: var(--muted); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); max-width: 32rem; margin: -12px auto 28px; }
+.band-panel + .footer, main:has(.band-panel:last-child) + .footer { border-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

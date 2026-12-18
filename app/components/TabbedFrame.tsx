@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 
-export type FrameItem = { tab: string; title: string; body: string; ui: ReactNode };
+export type FrameItem = { tab: string; title: string; body: string; ui: ReactNode; icon?: ReactNode };
 
 /* Pill tabs over one framed, dot-grid stage. The caption under the stage explains the active tab. */
 export function TabbedFrame({ items, label }: { items: FrameItem[]; label: string }) {
@@ -13,6 +13,7 @@ export function TabbedFrame({ items, label }: { items: FrameItem[]; label: strin
       <div className="tf-tabs" role="tablist" aria-label={label}>
         {items.map((x, k) => (
           <button key={x.tab} role="tab" aria-selected={k === i} className="tf-tab" data-on={k === i} onClick={() => setI(k)}>
+            {x.icon && <span className="tf-ico">{x.icon}</span>}
             {x.tab}
           </button>
         ))}
