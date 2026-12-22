@@ -4,7 +4,7 @@ import { AskRoot, DockAsk, HeroAsk, PostButton } from "./components/portal/ask";
 import { Menu, Reveals } from "./components/portal/motion";
 import { Steps } from "./components/portal/steps";
 import { Mark } from "./components/portal/mark";
-import { Flight } from "./components/portal/flight";
+import { Flight, HeroFlight } from "./components/portal/flight";
 import "./portal.css";
 
 const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], display: "swap", variable: "--font-serif" });
@@ -77,6 +77,7 @@ export default function Home() {
 
         <div className="ng-hero-wrap">
           <section className="ng-hero" aria-labelledby="ng-title">
+            <HeroFlight />
             <h1 id="ng-title" className="ng-h1">Ask the school next door</h1>
             <p className="ng-sub">Whatever your classroom needs, a school nearby may have extra.</p>
             <HeroAsk />

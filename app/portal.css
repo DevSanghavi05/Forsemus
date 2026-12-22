@@ -243,9 +243,9 @@ html:has(.ng) body { background: #fff; }
 .ng-foot-links a:hover { color: var(--blue); }
 .ng-foot-end { display: block; width: 1px; height: 1px; }
 
-/* The paper plane in the closing panel: a white plane and contrail behind the copy */
-.ng-cta { overflow: hidden; isolation: isolate; }
-.ng-cta > :not(.ng-flight-layer) { position: relative; z-index: 1; }
+/* The paper planes in the hero and the closing panel: a white plane and contrail behind the copy */
+.ng-hero, .ng-cta { overflow: hidden; isolation: isolate; }
+:is(.ng-hero, .ng-cta) > :not(.ng-flight-layer) { position: relative; z-index: 1; }
 .ng-flight-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; will-change: transform; contain: strict; }
 .ng-flight { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ng-flight-tall { display: none; }
@@ -253,10 +253,10 @@ html:has(.ng) body { background: #fff; }
 .ng-flight-haze { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 14; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .ng-flight-trail { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 2; stroke-dasharray: 4 11; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .ng-flight-wipe { fill: none; stroke: #fff; stroke-width: 60; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.ng-flight[data-state="fly"] .ng-flight-wipe { transition: stroke-dashoffset 4s cubic-bezier(0.4, 0, 0.2, 1); stroke-dashoffset: 0; }
+.ng-flight[data-state="fly"] .ng-flight-wipe { transition: stroke-dashoffset var(--dur, 4s) cubic-bezier(0.4, 0, 0.2, 1); stroke-dashoffset: 0; }
 .ng-flight[data-state="done"] .ng-flight-wipe { stroke-dashoffset: 0; }
 .ng-flight-plane { fill: #fff; visibility: hidden; }
-.ng-flight[data-state="fly"] .ng-flight-plane { visibility: visible; }
+.ng-flight[data-state="fly"] .ng-flight-flyer, .ng-flight[data-state="done"] .ng-flight-parked { visibility: visible; }
 .ng-flight-wing { fill: #c9d7fa; }
 
 /* Docked ask bar */
@@ -288,7 +288,7 @@ html:has(.ng) body { background: #fff; }
 @media (max-width: 960px) {
   .ng-nav, .ng-pill-wide { display: none; }
   .ng-menu-btn { display: inline-flex; align-items: center; }
-  .ng-hero { padding: 72px 12px 48px; border-radius: 20px; }
+  .ng-hero { padding: 104px 12px 48px; border-radius: 20px; }
   .ng-stage { margin-top: 36px; }
   .ng-frame { aspect-ratio: 4 / 5; border-radius: 20px; }
   .ng-ask-hero { left: 10px; right: 10px; top: 10px; height: auto; min-height: 64px; padding: 10px 10px 10px 20px; font-size: 16px; border-radius: 999px; }
