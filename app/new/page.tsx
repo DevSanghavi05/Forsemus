@@ -151,7 +151,7 @@ export default function Home() {
             <a href="#trust">Trust</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <a href="#start" className="btn btn-light btn-sm">Post a need</a>
+          <a href="/post" className="btn btn-light btn-sm">Post a need</a>
         </div>
       </header>
 
@@ -160,8 +160,8 @@ export default function Home() {
           <h1 id="hero-title" className="h-hero">We move spare school supplies<br /><span className="muted">to the students who need them.</span></h1>
           <p className="hero-sub">Books, pens, pencils and technology, from a school nearby with extra to a classroom that has none.</p>
           <div className="actions">
-            <a href="#start" className="btn btn-light">Post a need</a>
-            <a href="#start" className="btn btn-ghost">Offer supplies</a>
+            <a href="/post" className="btn btn-light">Post a need</a>
+            <a href="/requests" className="btn btn-ghost">Offer supplies</a>
           </div>
           <HeroParticles />
         </section>
@@ -190,8 +190,8 @@ export default function Home() {
             <h2 id="cta-title" className="h-xl">Get your classroom what it needs</h2>
             <p className="cta-sub">Post what your class is missing, or offer what your school has to spare.</p>
             <div className="actions">
-              <a href="#how" className="btn btn-light">Post a need</a>
-              <a href="#how" className="btn btn-ghost">Offer supplies</a>
+              <a href="/post" className="btn btn-light">Post a need</a>
+              <a href="/requests" className="btn btn-ghost">Offer supplies</a>
             </div>
           </div>
         </section>

@@ -1,0 +1,199 @@
+/* The working app: sign in, school setup, requests. Built on the .ng tokens in portal.css. */
+.fa { min-height: 100dvh; display: flex; flex-direction: column; }
+.fa-main { flex: 1; }
+
+.fa-head {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px var(--gutter); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.fa-nav { display: flex; align-items: center; gap: 4px; }
+.fa-nav > a:not(.ng-btn), .fa-navbtn {
+  height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.03em; color: var(--muted); transition: color 0.2s, background-color 0.2s;
+}
+.fa-nav > a:not(.ng-btn):hover, .fa-navbtn:hover { color: var(--ink); background: var(--soft); }
+.fa-nav .ng-btn { margin-left: 8px; }
+.fa-nav > a, .fa-navbtn { white-space: nowrap; }
+.fa-btn-sm { height: 44px; padding: 0 18px; font-size: 15px; }
+
+.fa-page { width: 100%; max-width: 960px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--gutter) 96px; }
+.fa-narrow { max-width: 640px; }
+.fa-h1 {
+  font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 72;
+  font-size: clamp(40px, 5.4vw, 64px); line-height: 1; letter-spacing: -0.05em; text-wrap: balance;
+}
+.fa-sub { margin: 14px 0 32px; color: var(--muted); font-size: 18px; line-height: 1.45; letter-spacing: -0.025em; max-width: 52ch; }
+.fa-sub-tight { margin-bottom: 0; }
+.fa-h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.2; }
+.fa-count { color: var(--faint); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.fa-ok { color: #1b6b3a; font-weight: 500; }
+.fa-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.fa-mono { font-family: var(--font-mono), ui-monospace, monospace; font-weight: 500; font-size: 0.92em; letter-spacing: 0; }
+.fa-pre { white-space: pre-line; }
+.fa-qty { font-variant-numeric: tabular-nums; }
+
+.fa-panel { border-radius: 32px; background: var(--card); padding: clamp(24px, 4vw, 40px); }
+.fa-panel + .fa-panel, .fa-callout + .fa-panel, .fa-panel + .fa-callout { margin-top: 16px; }
+.fa-callout { margin: 0 0 24px; padding: 18px 22px; border-radius: 20px; background: var(--badge-bg); color: #12307f; font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; }
+.fa-callout b { font-weight: 500; }
+.fa-callout p { margin-top: 2px; }
+.fa-callout-err { background: #fbeaea; color: #7a1c1c; }
+.fa-callout-ok { background: #e6f3ea; color: #164d2b; margin-top: 24px; }
+
+/* Forms */
+.fa-form { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+.fa-form > .ng-btn { align-self: flex-start; }
+.fa-group { border: 0; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.fa-group + .fa-group { margin-top: 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+.fa-group legend { float: left; width: 100%; margin-bottom: 18px; font-size: 20px; font-weight: 500; letter-spacing: -0.035em; }
+.fa-group legend + * { clear: both; }
+.fa-group:disabled { opacity: 0.55; }
+.fa-group > .ng-btn { align-self: flex-start; }
+.fa-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.fa-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fa-field > span { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
+.fa-field > span em { font-style: normal; font-weight: 400; color: var(--faint); margin-left: 6px; }
+.fa-field small { color: var(--muted); font-size: 14px; letter-spacing: -0.01em; }
+.fa-field input, .fa-field select, .fa-field textarea {
+  width: 100%; min-height: 52px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fff;
+  font: inherit; font-size: 16px; color: var(--ink); letter-spacing: -0.02em; outline: none; transition: border-color 0.2s;
+}
+.fa-field textarea { resize: vertical; line-height: 1.45; }
+.fa-field select { appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000c1f' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center / 16px; }
+.fa-field input:hover, .fa-field select:hover, .fa-field textarea:hover { border-color: rgba(11, 18, 32, 0.24); }
+.fa-field input:focus, .fa-field select:focus, .fa-field textarea:focus { border-color: rgba(11, 18, 32, 0.5); }
+.fa-field input::placeholder, .fa-field textarea::placeholder { color: var(--faint); }
+.fa-field input:user-invalid { border-color: #b3261e; }
+.fa-code { font-size: 28px !important; letter-spacing: 0.3em !important; font-variant-numeric: tabular-nums; text-align: center; }
+.fa-inline { flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+.fa-inline .fa-field { flex: 1 1 200px; }
+.fa-inline > .ng-btn { height: 52px; align-self: flex-end; }
+.fa-inline .fa-msg { flex-basis: 100%; }
+
+.fa-choices { display: grid; gap: 10px; }
+.fa-choice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); cursor: pointer; transition: border-color 0.2s; }
+.fa-choice:has(input:checked) { border-color: var(--blue); }
+.fa-choice[data-disabled="true"] { cursor: default; opacity: 0.6; }
+.fa-choice input { appearance: none; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid rgba(11, 18, 32, 0.3); outline: none; transition: border 0.15s; }
+.fa-choice input:checked { border: 6px solid var(--blue); }
+.fa-choice b { display: block; font-weight: 500; letter-spacing: -0.02em; }
+.fa-choice small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+.fa-msg { padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.45; letter-spacing: -0.02em; }
+.fa-msg-err { background: #fbeaea; color: #8a1f1f; }
+.fa-msg-ok { background: #e6f3ea; color: #164d2b; margin-bottom: 24px; }
+.fa-form .fa-msg-ok { margin-bottom: 0; }
+.fa-msg-dev { background: #fff4d6; color: #5c4300; }
+.fa-lead { font-size: 16px; line-height: 1.5; color: var(--muted); letter-spacing: -0.02em; }
+.fa-lead b { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.fa-fine { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.5; letter-spacing: -0.01em; }
+.fa-form .fa-fine { margin-top: 0; }
+.fa-form > .fa-linkbtn { align-self: flex-start; }
+.fa-linkbtn { font: inherit; font-size: 15px; padding: 0; height: auto; background: none; cursor: pointer; }
+.ng-btn:disabled { background: var(--soft); color: var(--faint); cursor: default; transform: none; }
+
+/* Lists */
+.fa-block { margin-top: 48px; }
+.fa-block > .fa-h2 + .fa-form { margin-top: 16px; }
+.fa-block-sub { margin-top: 6px; color: var(--muted); font-size: 16px; letter-spacing: -0.02em; }
+.fa-list { list-style: none; margin-top: 14px; border-top: 1px solid var(--line); }
+.fa-row { border-bottom: 1px solid var(--line); }
+.fa-row-link { display: flex; align-items: center; gap: 16px; padding: 18px 8px; border-radius: 12px; transition: background-color 0.2s; }
+.fa-row-link:hover { background: var(--card); }
+.fa-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fa-row-main > b { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; }
+.fa-row-main > span { color: var(--muted); font-size: 15px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.fa-row-go { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fa-review { display: flex; gap: 16px; align-items: flex-start; padding: 20px 8px; }
+.fa-review-acts { display: flex; gap: 8px; flex: none; }
+
+.fa-chip { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.fa-chip-open { background: var(--badge-bg); color: var(--badge-ink); }
+.fa-chip-matched { background: #fff1d6; color: #6b4a00; }
+.fa-chip-shipped { background: #e9e4fb; color: #3f2a8c; }
+.fa-chip-delivered { background: #e6f3ea; color: #1b6b3a; }
+.fa-chip-cancelled { background: var(--soft); color: var(--muted); }
+
+.fa-empty { margin-top: 14px; padding: 32px; border-radius: 24px; background: var(--card); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.fa-empty b { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; }
+.fa-empty p { color: var(--muted); font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; max-width: 48ch; }
+.fa-empty a { margin-top: 8px; }
+
+.fa-details summary { cursor: pointer; list-style: none; }
+.fa-details summary::-webkit-details-marker { display: none; }
+.fa-details summary::after { content: "Show"; margin-left: 12px; font-size: 15px; font-weight: 400; color: var(--link); }
+.fa-details[open] summary::after { content: "Hide"; }
+
+.fa-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); }
+.fa-seg a { height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; white-space: nowrap; transition: color 0.2s, background-color 0.2s; }
+.fa-seg a:hover { color: var(--ink); }
+.fa-seg a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11, 18, 32, 0.08); }
+
+/* One request */
+.fa-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: -0.02em; transition: color 0.2s; }
+.fa-back:hover { color: var(--ink); }
+.fa-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fa-req-head .fa-chip { margin-bottom: 16px; }
+.fa-note { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--line); color: var(--ink); font-size: 17px; line-height: 1.55; letter-spacing: -0.02em; white-space: pre-line; }
+.fa-timeline { list-style: none; margin: 40px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.fa-timeline li { display: flex; flex-direction: column; gap: 4px; font-size: 15px; letter-spacing: -0.02em; color: var(--faint); position: relative; }
+.fa-timeline li::before { content: ""; position: absolute; top: 16px; left: 40px; right: 4px; height: 1.5px; background: var(--line); }
+.fa-timeline li:last-child::before { display: none; }
+.fa-timeline li[data-done="true"] { color: var(--ink); }
+.fa-timeline li[data-done="true"]::before { background: var(--blue); }
+.fa-timeline b { font-weight: 500; margin-top: 8px; }
+.fa-timeline span:not(.fa-dot) { color: var(--muted); font-size: 14px; }
+.fa-dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid rgba(11, 18, 32, 0.16); background: #fff; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fa-timeline li[data-done="true"] .fa-dot { background: var(--blue); border-color: var(--blue); color: #fff; }
+.fa-dot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.fa-act { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.fa-act > p { color: var(--muted); font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; }
+.fa-act .fa-form { margin-top: 4px; }
+.fa-label { border-radius: 20px; background: #fff; padding: 4px 20px; }
+.fa-label div { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; letter-spacing: -0.02em; }
+.fa-label div:last-child { border-bottom: 0; }
+.fa-label span { color: var(--muted); flex: none; }
+.fa-label b { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.fa-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.fa-actions .ng-btn { height: 48px; }
+.fa-track { margin-top: 20px; font-size: 16px; letter-spacing: -0.02em; color: var(--muted); }
+.fa-track b { color: var(--ink); }
+.fa-close { margin-top: 24px; align-items: flex-start; }
+
+.fa-foot { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding: 28px var(--gutter) 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; letter-spacing: -0.01em; }
+.fa-foot nav { display: flex; gap: 20px; }
+.fa-foot a:hover { color: var(--ink); }
+
+@media (max-width: 720px) {
+  .fa-head { padding: 12px 16px; }
+  .fa-head .ng-logo { font-size: 22px; }
+  .fa-nav > a:not(.ng-btn), .fa-navbtn { padding: 0 10px; font-size: 15px; }
+  .fa-nav .ng-btn, .fa-nav-out { display: none; }
+  .fa-inline { flex-direction: column; align-items: stretch; }
+  .fa-inline > .ng-btn { align-self: stretch; }
+  .fa-inline .fa-field { flex: none; }
+  .fa-two { grid-template-columns: 1fr; }
+  .fa-title-row { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
+  .fa-title-row .ng-btn { width: 100%; }
+  .fa-form > .ng-btn, .fa-group > .ng-btn { align-self: stretch; }
+  .fa-seg { width: 100%; }
+  .fa-seg a { flex: 1; justify-content: center; padding: 0 6px; font-size: 14px; }
+  .fa-timeline { grid-template-columns: 1fr; gap: 0; margin: 32px 0; }
+  .fa-timeline li { flex-direction: row; align-items: center; gap: 14px; min-height: 52px; }
+  .fa-timeline li::before { top: 40px; left: 15px; right: auto; width: 1.5px; height: 12px; }
+  .fa-timeline b { margin: 0; }
+  .fa-timeline span:not(.fa-dot) { margin-left: auto; }
+  .fa-label div { flex-direction: column; gap: 4px; }
+  .fa-label b { text-align: left; }
+  .fa-review { flex-direction: column; }
+  .fa-row-link { padding: 16px 4px; gap: 12px; }
+  .fa-row-go { display: none; }
+  .fa-panel { border-radius: 24px; }
+  .fa-actions > * { flex: 1 1 100%; }
+}
+@media (max-width: 360px) {
+  .fa-nav > a:not(.ng-btn), .fa-navbtn { padding: 0 8px; font-size: 14px; }
+  .fa-head .ng-logo { font-size: 0; gap: 0; }
+}

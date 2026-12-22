@@ -1,47 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-
-/* A statement that sharpens word by word as it scrolls up through the viewport.
-   Parts are either plain text (split into words) or an inline graphic that reveals in turn. */
-export function Reveal({ parts, className }: { parts: (string | ReactNode)[]; className?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const units = [...root.querySelectorAll<HTMLElement>("[data-u]")];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      units.forEach(u => u.setAttribute("data-on", ""));
-      return;
-    }
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = root.getBoundingClientRect();
-      const vh = innerHeight;
-      // 0 when the top of the statement reaches 85% of the viewport, 1 when its bottom reaches 55%.
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
-      const lit = Math.round(p * units.length);
-      units.forEach((u, n) => u.toggleAttribute("data-on", n < lit));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-  }, []);
-
-  return (
-    <p ref={ref} className={className}>
-      {parts.map((part, n) =>
-        typeof part === "string"
-          ? part.split(/(\s+)/).map((w, k) => (w.trim() ? <span key={`${n}-${k}`} data-u className="ng-w">{w}</span> : <Fragment key={`${n}-${k}`}>{w}</Fragment>))
-          : <span key={n} data-u className="ng-w ng-w-art">{part}</span>,
-      )}
-    </p>
-  );
-}
+import { useEffect, useRef, useState } from "react";
 
 /* Header menu: a full panel that traps the page behind it, closes on Escape or on any link. */
 export function Menu({ links }: { links: { href: string; label: string; note: string }[] }) {
@@ -86,4 +45,23 @@ export function Menu({ links }: { links: { href: string; label: string; note: st
       </div>
     </>
   );
+}
+
+/* Scroll reveals for the home page. Marks the page as animated only when motion is allowed, so without
+   JavaScript or with reduced motion everything simply shows. Each [data-reveal] plays once. */
+export function Reveals() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.querySelector<HTMLElement>(".ng");
+    if (!root) return;
+    root.dataset.anim = "";
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      (e.target as HTMLElement).dataset.in = "";
+      io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    root.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
 }

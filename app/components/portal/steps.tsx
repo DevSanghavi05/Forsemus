@@ -56,8 +56,8 @@ export function Steps() {
   return (
     <section className="ng-steps-sec" id="ng-how" aria-labelledby="ng-how-title">
       <div className="ng-steps-side">
-        <h2 id="ng-how-title" className="ng-h2-serif">How it works.</h2>
-        <p className="ng-steps-lead">A classroom asks, a school with extra says yes, and FedEx carries it across town.</p>
+        <h2 id="ng-how-title" className="ng-h2" data-reveal="">How it works.</h2>
+        <p className="ng-steps-lead" data-reveal="" style={{ "--d": "100ms" } as React.CSSProperties}>A classroom asks, a school with extra says yes, and FedEx carries it across town.</p>
         <ol className="ng-steps-list">
           {STEPS.map((s, i) => (
             <li key={s.title} data-on={i === active} data-done={i < active}>

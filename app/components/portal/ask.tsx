@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 /* One shared "describe what your class needs" flow: the hero bar, the docked bar and every
-   "Post a need" button feed the same draft dialog. */
+   "Post a need" button lead into the same request form. */
 type Ask = { submit: (text: string) => void; focus: () => void; heroRef: React.RefObject<HTMLInputElement | null> };
 const AskCtx = createContext<Ask | null>(null);
 const useAsk = () => {
@@ -21,13 +22,12 @@ const Arrow = () => (
 
 export function AskRoot({ children }: { children: ReactNode }) {
   const heroRef = useRef<HTMLInputElement | null>(null);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [draft, setDraft] = useState("");
+  const router = useRouter();
 
+  /* The typed need becomes the first field of the real request form. Sign-in happens on the way if needed. */
   const submit = useCallback((text: string) => {
-    setDraft(text.trim());
-    dialogRef.current?.showModal();
-  }, []);
+    router.push(`/post?item=${encodeURIComponent(text.trim())}`);
+  }, [router]);
 
   const focus = useCallback(() => {
     const el = heroRef.current;
@@ -36,32 +36,7 @@ export function AskRoot({ children }: { children: ReactNode }) {
     el.focus({ preventScroll: true });
   }, []);
 
-  return (
-    <AskCtx.Provider value={{ submit, focus, heroRef }}>
-      {children}
-      <dialog ref={dialogRef} className="ng-dialog" aria-labelledby="ng-dialog-title" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-        <div className="ng-dialog-body">
-          <p className="ng-badge">Draft</p>
-          <h2 id="ng-dialog-title">Here is your request.</h2>
-          <dl className="ng-draft">
-            <div><dt>Request</dt><dd>{draft}</dd></div>
-            <div><dt>For</dt><dd>Your class</dd></div>
-            <div><dt>Status</dt><dd>Not posted yet</dd></div>
-          </dl>
-          <ol className="ng-steps">
-            <li><b>1</b>Verify your school with its email domain or official school code.</li>
-            <li><b>2</b>Schools nearby see the request and answer yes if they have extra.</li>
-            <li><b>3</b>The giving school ships it with a prefilled FedEx label.</li>
-          </ol>
-          <p className="ng-dialog-note">Posting opens when school verification launches. Nothing has been sent.</p>
-          <div className="ng-dialog-actions">
-            <button type="button" className="ng-btn" onClick={() => { dialogRef.current?.close(); focus(); }}>Keep editing</button>
-            <a className="ng-link" href="/#how">See how it works</a>
-          </div>
-        </div>
-      </dialog>
-    </AskCtx.Provider>
-  );
+  return <AskCtx.Provider value={{ submit, focus, heroRef }}>{children}</AskCtx.Provider>;
 }
 
 function AskForm({ variant, placeholder, inputRef, onFocusChange }: {
@@ -91,7 +66,7 @@ function AskForm({ variant, placeholder, inputRef, onFocusChange }: {
         autoComplete="off"
         enterKeyHint="send"
       />
-      <button type="submit" className="ng-send" aria-label="Draft this request" disabled={variant === "dock" && empty}>
+      <button type="submit" className="ng-send" aria-label="Post this request" disabled={variant === "dock" && empty}>
         <Arrow />
       </button>
     </form>
